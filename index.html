@@ -1,0 +1,1098 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="24/7 AI chatbot assistant for real estate agents. Never miss a lead, automate buyer questions, book showings instantly. Get your custom chatbot today.">
+    <meta name="keywords" content="real estate chatbot, AI assistant, lead generation, property showings, real estate automation">
+    <title>Never Miss a Real Estate Lead — 24/7 AI Chatbot Assistant</title>
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/x-icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🏠</text></svg>">
+    
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Styles -->
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        /* Header */
+        header {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 1000;
+            box-shadow: 0 2px 20px rgba(0, 0, 0, 0.1);
+        }
+        
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+        }
+        
+        .logo {
+            font-size: 24px;
+            font-weight: 700;
+            color: #667eea;
+        }
+        
+        .nav-contact {
+            display: flex;
+            gap: 20px;
+            font-size: 14px;
+            color: #666;
+        }
+        
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            text-align: center;
+            padding: 120px 0 80px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><pattern id="grid" width="10" height="10" patternUnits="userSpaceOnUse"><path d="M 10 0 L 0 0 0 10" fill="none" stroke="rgba(255,255,255,0.1)" stroke-width="0.5"/></pattern></defs><rect width="100" height="100" fill="url(%23grid)"/></svg>');
+            opacity: 0.3;
+        }
+        
+        .hero-content {
+            position: relative;
+            z-index: 2;
+        }
+        
+        .hero h1 {
+            font-size: 3.5rem;
+            font-weight: 700;
+            margin-bottom: 20px;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+        
+        .hero p {
+            font-size: 1.3rem;
+            margin-bottom: 40px;
+            opacity: 0.9;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        
+        .cta-buttons {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+        
+        .btn {
+            padding: 15px 30px;
+            border: none;
+            border-radius: 50px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-block;
+        }
+        
+        .btn-primary {
+            background: #ff6b6b;
+            color: white;
+            box-shadow: 0 4px 15px rgba(255, 107, 107, 0.4);
+        }
+        
+        .btn-primary:hover {
+            background: #ff5252;
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(255, 107, 107, 0.6);
+        }
+        
+        .btn-secondary {
+            background: rgba(255, 255, 255, 0.2);
+            color: white;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+        }
+        
+        .btn-secondary:hover {
+            background: rgba(255, 255, 255, 0.3);
+            border-color: rgba(255, 255, 255, 0.5);
+        }
+        
+        /* Features Section */
+        .features {
+            padding: 80px 0;
+            background: white;
+        }
+        
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 50px;
+            color: #333;
+        }
+        
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 50px;
+        }
+        
+        .feature-card {
+            background: linear-gradient(135deg, #f8f9ff 0%, #e8edff 100%);
+            padding: 40px 30px;
+            border-radius: 20px;
+            text-align: center;
+            transition: all 0.3s ease;
+            border: 1px solid rgba(102, 126, 234, 0.1);
+        }
+        
+        .feature-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(102, 126, 234, 0.2);
+        }
+        
+        .feature-icon {
+            font-size: 48px;
+            margin-bottom: 20px;
+        }
+        
+        .feature-card h3 {
+            font-size: 1.5rem;
+            font-weight: 600;
+            margin-bottom: 15px;
+            color: #333;
+        }
+        
+        .feature-card p {
+            color: #666;
+            line-height: 1.6;
+        }
+        
+        /* Enhanced Pricing Section */
+        .pricing {
+            padding: 100px 0;
+            background: linear-gradient(145deg, #0f0c29 0%, #24243e 50%, #302b63 100%);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .pricing::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: 
+                radial-gradient(circle at 20% 50%, rgba(120, 119, 198, 0.3) 0%, transparent 50%),
+                radial-gradient(circle at 80% 20%, rgba(255, 119, 48, 0.3) 0%, transparent 50%),
+                radial-gradient(circle at 40% 80%, rgba(120, 119, 198, 0.2) 0%, transparent 50%);
+            animation: float 15s ease-in-out infinite;
+        }
+        
+        .pricing .section-title {
+            color: white;
+            font-size: 3rem;
+            margin-bottom: 60px;
+            text-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+        }
+        
+        .pricing-card {
+            background: linear-gradient(145deg, 
+                rgba(255, 255, 255, 0.1) 0%, 
+                rgba(255, 255, 255, 0.05) 100%);
+            backdrop-filter: blur(25px);
+            border-radius: 30px;
+            padding: 60px 50px;
+            text-align: center;
+            max-width: 500px;
+            margin: 0 auto;
+            box-shadow: 
+                0 30px 60px rgba(0, 0, 0, 0.3),
+                inset 0 1px 0 rgba(255, 255, 255, 0.2);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            position: relative;
+            overflow: hidden;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+        
+        .pricing-card::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(
+                45deg,
+                transparent 30%,
+                rgba(255, 119, 48, 0.1) 50%,
+                transparent 70%
+            );
+            transform: rotate(-45deg);
+            transition: all 0.6s ease;
+        }
+        
+        .pricing-card:hover {
+            transform: translateY(-15px) rotateX(5deg);
+            box-shadow: 
+                0 50px 100px rgba(0, 0, 0, 0.4),
+                inset 0 1px 0 rgba(255, 255, 255, 0.3);
+        }
+        
+        .pricing-card:hover::before {
+            transform: rotate(-45deg) translate(50%, 50%);
+        }
+        
+        .pricing-card h3 {
+            font-size: 2.5rem;
+            font-weight: 800;
+            margin-bottom: 40px;
+            background: linear-gradient(135deg, #ff7730 0%, #ffa726 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            position: relative;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+        
+        .pricing-card h3::after {
+            content: '🚀';
+            position: absolute;
+            top: -20px;
+            right: -40px;
+            font-size: 28px;
+            animation: bounce 2s infinite;
+            filter: drop-shadow(0 2px 4px rgba(0,0,0,0.3));
+        }
+        
+        .price-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+            padding: 25px 20px;
+            background: linear-gradient(135deg, 
+                rgba(255, 119, 48, 0.1) 0%, 
+                rgba(255, 167, 38, 0.05) 100%);
+            border-radius: 20px;
+            border: 1px solid rgba(255, 119, 48, 0.2);
+            color: white;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .price-item::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, 
+                transparent, 
+                rgba(255, 119, 48, 0.1), 
+                transparent);
+            transition: left 0.5s ease;
+        }
+        
+        .price-item:hover {
+            transform: translateX(10px);
+            box-shadow: 0 8px 25px rgba(255, 119, 48, 0.3);
+            border-color: rgba(255, 119, 48, 0.4);
+        }
+        
+        .price-item:hover::before {
+            left: 100%;
+        }
+        
+        .price-item:last-child {
+            background: linear-gradient(135deg, #ff7730 0%, #ffa726 100%);
+            color: white;
+            font-weight: 700;
+            font-size: 1.3rem;
+            border: none;
+            margin-bottom: 40px;
+            box-shadow: 0 10px 30px rgba(255, 119, 48, 0.4);
+        }
+        
+        .price-item span:first-child {
+            font-weight: 500;
+            opacity: 0.9;
+        }
+        
+        .price-item span:last-child {
+            font-weight: 700;
+            font-size: 1.2rem;
+        }
+        
+        .pricing-card .btn {
+            position: relative;
+            overflow: hidden;
+            background: linear-gradient(135deg, #ff7730 0%, #ffa726 100%);
+            border: none;
+            box-shadow: 0 15px 35px rgba(255, 119, 48, 0.4);
+            font-size: 18px;
+            padding: 20px 40px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: all 0.3s ease;
+            color: white;
+        }
+        
+        .pricing-card .btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, 
+                transparent, 
+                rgba(255, 255, 255, 0.2), 
+                transparent);
+            transition: left 0.5s;
+        }
+        
+        .pricing-card .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 20px 40px rgba(255, 119, 48, 0.5);
+        }
+        
+        .pricing-card .btn:hover::before {
+            left: 100%;
+        }
+        
+        /* Enhanced Contact Form */
+        .contact {
+            padding: 100px 0;
+            background: linear-gradient(145deg, #667eea 0%, #764ba2 50%, #f093fb 100%);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .contact::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: 
+                radial-gradient(circle at 30% 20%, rgba(255, 255, 255, 0.1) 0%, transparent 50%),
+                radial-gradient(circle at 70% 80%, rgba(255, 255, 255, 0.08) 0%, transparent 50%),
+                radial-gradient(circle at 20% 80%, rgba(240, 147, 251, 0.1) 0%, transparent 50%);
+            animation: float 12s ease-in-out infinite alternate;
+        }
+        
+        .contact .section-title {
+            color: white;
+            font-size: 3rem;
+            margin-bottom: 20px;
+            text-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+        }
+        
+        .contact .section-title::after {
+            content: '';
+            display: block;
+            width: 120px;
+            height: 4px;
+            background: linear-gradient(135deg, #ff7730 0%, #ffa726 100%);
+            margin: 25px auto;
+            border-radius: 2px;
+            box-shadow: 0 2px 8px rgba(255, 119, 48, 0.3);
+        }
+        
+        .form-container {
+            max-width: 700px;
+            margin: 0 auto;
+            background: linear-gradient(145deg, 
+                rgba(255, 255, 255, 0.15) 0%, 
+                rgba(255, 255, 255, 0.05) 100%);
+            backdrop-filter: blur(30px);
+            padding: 60px 50px;
+            border-radius: 35px;
+            box-shadow: 
+                0 40px 80px rgba(0, 0, 0, 0.2),
+                inset 0 1px 0 rgba(255, 255, 255, 0.3);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            position: relative;
+            overflow: hidden;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+        
+        .form-container::before {
+            content: '';
+            position: absolute;
+            top: -100px;
+            right: -100px;
+            width: 200px;
+            height: 200px;
+            background: linear-gradient(135deg, rgba(255, 119, 48, 0.1) 0%, rgba(240, 147, 251, 0.1) 100%);
+            border-radius: 50%;
+            animation: spin 20s linear infinite;
+            pointer-events: none;
+        }
+        
+        .form-container::after {
+            content: '';
+            position: absolute;
+            bottom: -80px;
+            left: -80px;
+            width: 160px;
+            height: 160px;
+            background: linear-gradient(135deg, rgba(102, 126, 234, 0.1) 0%, rgba(118, 75, 162, 0.1) 100%);
+            border-radius: 50%;
+            animation: spin 15s linear infinite reverse;
+            pointer-events: none;
+        }
+        
+        .form-container:hover {
+            transform: translateY(-10px) rotateX(2deg);
+            box-shadow: 
+                0 60px 120px rgba(0, 0, 0, 0.25),
+                inset 0 1px 0 rgba(255, 255, 255, 0.4);
+        }
+        
+        .form-group {
+            margin-bottom: 35px;
+            position: relative;
+            z-index: 2;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 12px;
+            font-weight: 700;
+            color: white;
+            font-size: 18px;
+            position: relative;
+            text-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
+        }
+        
+        .form-group label::before {
+            content: '✦';
+            position: absolute;
+            left: -30px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #ff7730;
+            font-size: 16px;
+            text-shadow: 0 0 8px rgba(255, 119, 48, 0.5);
+            animation: twinkle 2s ease-in-out infinite alternate;
+        }
+        
+        @keyframes twinkle {
+            0% { opacity: 0.5; transform: translateY(-50%) scale(0.8); }
+            100% { opacity: 1; transform: translateY(-50%) scale(1.2); }
+        }
+        
+        .form-group input {
+            width: 100%;
+            padding: 22px 25px;
+            border: 2px solid rgba(255, 255, 255, 0.2);
+            border-radius: 20px;
+            font-size: 16px;
+            background: linear-gradient(145deg, 
+                rgba(255, 255, 255, 0.9) 0%, 
+                rgba(255, 255, 255, 0.8) 100%);
+            color: #333;
+            transition: all 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
+            position: relative;
+            backdrop-filter: blur(10px);
+            box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+        
+        .form-group input:focus {
+            outline: none;
+            border-color: #ff7730;
+            background: linear-gradient(145deg, 
+                rgba(255, 255, 255, 0.95) 0%, 
+                rgba(255, 255, 255, 0.9) 100%);
+            transform: translateY(-3px) scale(1.02);
+            box-shadow: 
+                inset 0 2px 4px rgba(0, 0, 0, 0.1),
+                0 15px 35px rgba(255, 119, 48, 0.2),
+                0 0 0 8px rgba(255, 119, 48, 0.1);
+        }
+        
+        .form-group input::placeholder {
+            color: #999;
+            font-style: italic;
+            transition: all 0.3s ease;
+        }
+        
+        .form-group input:focus::placeholder {
+            opacity: 0.5;
+            transform: translateY(-2px);
+        }
+        
+        .form-container .btn {
+            position: relative;
+            overflow: hidden;
+            background: linear-gradient(135deg, #ff7730 0%, #ffa726 50%, #f093fb 100%);
+            border: none;
+            color: white;
+            font-size: 20px;
+            padding: 25px 50px;
+            border-radius: 60px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            box-shadow: 
+                0 20px 40px rgba(255, 119, 48, 0.3),
+                inset 0 1px 0 rgba(255, 255, 255, 0.2);
+            z-index: 2;
+            cursor: pointer;
+        }
+        
+        .form-container .btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, 
+                transparent, 
+                rgba(255, 255, 255, 0.3), 
+                transparent);
+            transition: left 0.6s ease;
+        }
+        
+        .form-container .btn::after {
+            content: '🚀';
+            position: absolute;
+            right: 20px;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 20px;
+            opacity: 0;
+            transition: all 0.3s ease;
+        }
+        
+        .form-container .btn:hover {
+            transform: translateY(-8px) scale(1.05);
+            box-shadow: 
+                0 30px 60px rgba(255, 119, 48, 0.4),
+                inset 0 1px 0 rgba(255, 255, 255, 0.3);
+        }
+        
+        .form-container .btn:hover::before {
+            left: 100%;
+        }
+        
+        .form-container .btn:hover::after {
+            opacity: 1;
+            right: 15px;
+        }
+        
+        .form-container .btn:active {
+            transform: translateY(-4px) scale(1.02);
+        }
+        
+        /* About Section */
+        .about {
+            padding: 60px 0;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            text-align: center;
+        }
+        
+        .about h2 {
+            font-size: 2rem;
+            font-weight: 600;
+            margin-bottom: 20px;
+        }
+        
+        .about p {
+            font-size: 1.2rem;
+            opacity: 0.9;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        
+        /* Footer */
+        footer {
+            background: #333;
+            color: white;
+            text-align: center;
+            padding: 40px 0;
+        }
+        
+        .footer-content {
+            margin-bottom: 20px;
+        }
+        
+        .footer-content p {
+            margin-bottom: 10px;
+        }
+        
+        .privacy-link {
+            color: #667eea;
+            text-decoration: none;
+            margin-top: 10px;
+            display: inline-block;
+        }
+        
+        .privacy-link:hover {
+            text-decoration: underline;
+        }
+        
+        /* Enhanced Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        @keyframes slideInLeft {
+            from {
+                opacity: 0;
+                transform: translateX(-50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+        
+        @keyframes slideInRight {
+            from {
+                opacity: 0;
+                transform: translateX(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+        
+        @keyframes bounce {
+            0%, 20%, 60%, 100% {
+                transform: translateY(0);
+            }
+            40% {
+                transform: translateY(-10px);
+            }
+            80% {
+                transform: translateY(-5px);
+            }
+        }
+        
+        @keyframes pulse {
+            0% {
+                box-shadow: 0 0 0 0 rgba(102, 126, 234, 0.4);
+            }
+            70% {
+                box-shadow: 0 0 0 10px rgba(102, 126, 234, 0);
+            }
+            100% {
+                box-shadow: 0 0 0 0 rgba(102, 126, 234, 0);
+            }
+        }
+        
+        @keyframes shimmer {
+            0% {
+                background-position: -468px 0;
+            }
+            100% {
+                background-position: 468px 0;
+            }
+        }
+        
+        @keyframes float {
+            0% {
+                transform: translateY(0px);
+            }
+            50% {
+                transform: translateY(-10px);
+            }
+            100% {
+                transform: translateY(0px);
+            }
+        }
+        
+        .animate-on-scroll {
+            animation: fadeInUp 0.8s ease-out;
+        }
+        
+        .animate-slide-left {
+            animation: slideInLeft 0.8s ease-out;
+        }
+        
+        .animate-slide-right {
+            animation: slideInRight 0.8s ease-out;
+        }
+        
+        .animate-bounce {
+            animation: bounce 2s infinite;
+        }
+        
+        .animate-float {
+            animation: float 3s ease-in-out infinite;
+        }
+        
+        .btn-primary {
+            animation: pulse 2s infinite;
+        }
+        
+        .feature-card {
+            transition: all 0.4s ease;
+        }
+        
+        .feature-card:hover .feature-icon {
+            animation: bounce 0.6s;
+        }
+        
+        /* Mobile Responsive */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+            
+            .hero p {
+                font-size: 1.1rem;
+            }
+            
+            .nav-contact {
+                display: none;
+            }
+            
+            .cta-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .btn {
+                width: 100%;
+                max-width: 300px;
+            }
+            
+            .features-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .container {
+                padding: 0 15px;
+            }
+        }
+        
+        /* Demo modal styles */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 2000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5);
+        }
+        
+        .modal-content {
+            background-color: #fefefe;
+            margin: 5% auto;
+            padding: 20px;
+            border-radius: 20px;
+            width: 90%;
+            max-width: 500px;
+            text-align: center;
+        }
+        
+        .close {
+            color: #aaa;
+            float: right;
+            font-size: 28px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+        
+        .close:hover {
+            color: #000;
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <nav class="container">
+            <div class="logo">🏠 RealEstate AI</div>
+            <div class="nav-contact">
+                <span>📧 your-email@domain.com</span>
+                <span>📞 (555) 123-4567</span>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <div class="hero-content animate-on-scroll">
+                <h1 class="animate-slide-left">Never Miss a Real Estate Lead — 24/7 AI Chatbot Assistant</h1>
+                <p class="animate-slide-right">Instantly answer buyer questions, book showings, and qualify leads while you focus on closing deals.</p>
+                <div class="cta-buttons animate-bounce">
+                    <button class="btn btn-primary animate-float" onclick="openDemo()">Try Our Demo Chatbot</button>
+                    <a href="#contact" class="btn btn-secondary">Get Your Custom Chatbot</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features" id="features">
+        <div class="container">
+            <h2 class="section-title">Why Choose Our AI Chatbot?</h2>
+            <div class="features-grid">
+                <div class="feature-card animate-on-scroll">
+                    <div class="feature-icon">⏰</div>
+                    <h3>Available 24/7</h3>
+                    <p>Never miss a potential client again. Your AI assistant works around the clock, capturing leads even when you're sleeping.</p>
+                </div>
+                <div class="feature-card animate-on-scroll">
+                    <div class="feature-icon">❓</div>
+                    <h3>Automates Answering FAQs</h3>
+                    <p>Instantly responds to common questions about properties, neighborhoods, pricing, and more with accurate, up-to-date information.</p>
+                </div>
+                <div class="feature-card animate-on-scroll">
+                    <div class="feature-icon">📅</div>
+                    <h3>Books Appointments Instantly</h3>
+                    <p>Seamlessly schedules property showings and consultations directly into your calendar without any back-and-forth.</p>
+                </div>
+                <div class="feature-card animate-on-scroll">
+                    <div class="feature-icon">🎯</div>
+                    <h3>Qualifies Leads Automatically</h3>
+                    <p>Smart questioning identifies serious buyers and sellers, prioritizing hot leads for your immediate attention.</p>
+                </div>
+                <div class="feature-card animate-on-scroll">
+                    <div class="feature-icon">⚡</div>
+                    <h3>Easy to Set Up and Update</h3>
+                    <p>Get your chatbot running in minutes. Update property information, pricing, and responses with our simple interface.</p>
+                </div>
+                <div class="feature-card animate-on-scroll">
+                    <div class="feature-icon">📱</div>
+                    <h3>Mobile-Friendly Design</h3>
+                    <p>Works perfectly on all devices. Your clients can chat with your AI assistant from their phone, tablet, or computer.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pricing Section -->
+    <section class="pricing" id="pricing">
+        <div class="container">
+            <h2 class="section-title">Simple, Transparent Pricing</h2>
+            <div class="pricing-card animate-on-scroll">
+                <h3>Professional Package</h3>
+                <div class="price-item">
+                    <span>Setup Fee</span>
+                    <span><strong>$499</strong></span>
+                </div>
+                <div class="price-item">
+                    <span>Monthly Support</span>
+                    <span><strong>$199/month</strong></span>
+                </div>
+                <div class="price-item">
+                    <span>Total Value</span>
+                    <span><strong>Start Today!</strong></span>
+                </div>
+                <a href="#contact" class="btn btn-primary" style="margin-top: 20px;">Get Started Now</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Form Section -->
+    <section class="contact" id="contact">
+        <div class="container">
+            <h2 class="section-title">Get Your Custom Chatbot</h2>
+            <div class="form-container animate-on-scroll">
+                <form id="contactForm" onsubmit="handleSubmit(event)">
+                    <div class="form-group">
+                        <label for="name">Full Name *</label>
+                        <input type="text" id="name" name="name" placeholder="Enter your full name" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="email">Email Address *</label>
+                        <input type="email" id="email" name="email" placeholder="Enter your email address" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="phone">Phone Number *</label>
+                        <input type="tel" id="phone" name="phone" placeholder="Enter your phone number" required>
+                    </div>
+                    <button type="submit" class="btn btn-primary" style="width: 100%;">Get Your Custom Chatbot</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- About/Trust Section -->
+    <section class="about">
+        <div class="container">
+            <h2>Trusted by Real Estate Professionals</h2>
+            <p>We help local real estate agents convert more leads and close more deals using AI technology.</p>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <p>&copy; 2025 RealEstate AI. All rights reserved.</p>
+                <p>📧 your-email@domain.com | 📞 (555) 123-4567</p>
+                <a href="#privacy" class="privacy-link" onclick="openPrivacyModal()">Privacy Policy</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Demo Modal -->
+    <div id="demoModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeDemo()">&times;</span>
+            <h3>Demo Chatbot</h3>
+            <p>To experience our demo chatbot, please visit:</p>
+            <a href="#" target="_blank" class="btn btn-primary" style="margin-top: 15px;">
+                Launch Demo Chatbot
+            </a>
+            <p style="margin-top: 15px; font-size: 14px; color: #666;">
+                Note: Replace the href="#" with your actual Chatbase demo link
+            </p>
+        </div>
+    </div>
+
+    <!-- Privacy Modal -->
+    <div id="privacyModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closePrivacy()">&times;</span>
+            <h3>Privacy Policy</h3>
+            <div style="text-align: left; max-height: 400px; overflow-y: auto;">
+                <h4>Information We Collect</h4>
+                <p>We collect information you provide directly to us, such as when you fill out our contact form.</p>
+                
+                <h4>How We Use Your Information</h4>
+                <p>We use the information we collect to respond to your inquiries and provide our services.</p>
+                
+                <h4>Information Sharing</h4>
+                <p>We do not sell, trade, or otherwise transfer your personal information to third parties without your consent.</p>
+                
+                <h4>Data Security</h4>
+                <p>We implement appropriate security measures to protect your personal information.</p>
+                
+                <h4>Contact Us</h4>
+                <p>If you have questions about this Privacy Policy, please contact us at your-email@domain.com</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Form submission handler
+        function handleSubmit(event) {
+            event.preventDefault();
+            
+            const formData = {
+                name: document.getElementById('name').value,
+                email: document.getElementById('email').value,
+                phone: document.getElementById('phone').value
+            };
+            
+            // Here you would typically send the data to your server
+            // For now, we'll just show a success message
+            alert(`Thank you ${formData.name}! We'll contact you soon to set up your custom chatbot.`);
+            
+            // Reset form
+            document.getElementById('contactForm').reset();
+        }
+
+        // Demo modal functions
+        function openDemo() {
+            document.getElementById('demoModal').style.display = 'block';
+        }
+
+        function closeDemo() {
+            document.getElementById('demoModal').style.display = 'none';
+        }
+
+        // Privacy modal functions
+        function openPrivacyModal() {
+            document.getElementById('privacyModal').style.display = 'block';
+        }
+
+        function closePrivacy() {
+            document.getElementById('privacyModal').style.display = 'none';
+        }
+
+        // Close modals when clicking outside
+        window.onclick = function(event) {
+            const demoModal = document.getElementById('demoModal');
+            const privacyModal = document.getElementById('privacyModal');
+            
+            if (event.target == demoModal) {
+                demoModal.style.display = 'none';
+            }
+            if (event.target == privacyModal) {
+                privacyModal.style.display = 'none';
+            }
+        }
+
+        // Add loading animation on page load
+        window.addEventListener('load', function() {
+            document.body.style.opacity = '1';
+        });
+    </script>
+</body>
+</html>
